@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị Web Spa 1-Click — NEX TECH ADMIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #faf6ee;
+      --beige: #f3ece1;
+      --champagne: #e5d7bf;
+      --card: #fdfbf6;
+      --espresso: #2b2118;
+      --taupe: #66584b;
+      --gold: #9b7a3e;
+      --border: #e3d9c8;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--ivory); color: var(--espresso); line-height: 1.6; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 26px;
+    }
+    .topbar h1 { font-size: 32px; color: var(--espresso); line-height: 1.1; }
+    .topbar p { font-size: 13.5px; color: var(--taupe); margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 9999px; border: 1px solid transparent;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-dark { background: var(--espresso); color: var(--ivory); }
+    .btn-dark:hover { filter: brightness(1.15); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: var(--card); color: var(--espresso); border-color: var(--border); }
+    .btn-outline:hover { background: var(--beige); }
+
+    .preset-bar {
+      background: var(--champagne); border: 1px solid rgba(155, 122, 62, 0.3);
+      border-radius: 16px; padding: 18px 20px; margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .preset-bar strong { display: block; font-size: 14px; color: var(--espresso); }
+    .preset-bar span { font-size: 12.5px; color: var(--taupe); }
+    .preset-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .grid-main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 20px;
+    }
+    .panel h2 { font-size: 22px; color: var(--espresso); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--espresso); margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--ivory);
+      font-family: inherit; font-size: 13.5px; color: var(--espresso); outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); background: #fff; }
+
+    .toast {
+      display: none; position: fixed; right: 20px; bottom: 20px; z-index: 80;
+      background: var(--espresso); color: var(--ivory); border: 1px solid var(--gold);
+      padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 500;
+      box-shadow: 0 14px 36px rgba(43, 33, 24, 0.28);
+    }
+
+    .lead-item {
+      padding: 12px; border-radius: 12px; background: var(--ivory);
+      border: 1px solid var(--border); margin-bottom: 10px; font-size: 12.8px;
+    }
+    .lead-item strong { color: var(--espresso); }
+    .lead-item small { color: var(--taupe); display: block; margin-top: 2px; }
+
+    @media (max-width: 860px) {
+      .grid-main, .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1 class="serif">NEX TECH — Quản Trị Website Spa 1-Click</h1>
+        <p>Đổi tên Spa, SĐT, bảng giá &amp; ảnh chỉ trong 10 giây không cần code — dùng chào hàng trực tiếp hoặc xuất file bàn giao khách.</p>
+      </div>
+      <div class="actions">
+        <a href="./index.html" target="_blank" class="btn btn-gold">👁 Mở Xem Web Spa Ngay →</a>
+        <button class="btn btn-dark" onclick="saveAndToast()">💾 Lưu Thay Đổi</button>
+        <button class="btn btn-outline" onclick="exportConfigFile()">⬇ Xuất File spa-config.js</button>
+      </div>
+    </div>
+
+    <!-- 1-Click Presets for Instant Client Pitching -->
+    <div class="preset-bar">
+      <div>
+        <strong>⚡ Chuyển Nhanh Mẫu Chào Hàng (1 Click):</strong>
+        <span>Đổi toàn bộ giao diện &amp; dịch vụ sang đúng mô hình Spa của khách đang ngồi trước mặt bạn</span>
+      </div>
+      <div class="preset-btns">
+        <button class="btn btn-outline" onclick="applyPreset('amore')">1. AMORE Clinic &amp; Spa</button>
+        <button class="btn btn-outline" onclick="applyPreset('nexbeauty')">2. Trạm NexBeauty (NEX PHARMA)</button>
+        <button class="btn btn-outline" onclick="applyPreset('localspa')">3. Spa Nhỏ Khởi Nghiệp (Demo nhanh)</button>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <!-- Left: Core Brand & Content Editor -->
+      <div>
+        <div class="panel">
+          <h2 class="serif">1. Thông Tin Thương Hiệu &amp; Liên Hệ</h2>
+          <div class="row-2">
+            <div class="field">
+              <label>Tên thương hiệu lớn (Logo Serif)</label>
+              <input id="brandMain" placeholder="VD: AMORE hoặc TÂM HƯƠNG" />
+            </div>
+            <div class="field">
+              <label>Dòng phụ dưới Logo</label>
+              <input id="brandSub" placeholder="VD: SPA & CLINIC hoặc TRẠM NEXBEAUTY" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Thanh ưu đãi đầu trang (để trống nếu muốn ẩn)</label>
+            <input id="promoText" />
+          </div>
+          <div class="field">
+            <label>Tiêu đề lớn Hero (H1)</label>
+            <input id="heroHeadline" />
+          </div>
+          <div class="field">
+            <label>Đoạn mô tả ngắn Hero</label>
+            <textarea id="heroSubcopy" rows="2"></textarea>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Hotline / Zalo hiển thị</label>
+              <input id="hotlineDisplay" placeholder="0878 100 555" />
+            </div>
+            <div class="field">
+              <label>Link Zalo đặt lịch (https://zalo.me/...)</label>
+              <input id="zaloUrl" placeholder="https://zalo.me/0878100555" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Địa chỉ Spa</label>
+              <input id="locationShort" />
+            </div>
+            <div class="field">
+              <label>Giờ mở cửa</label>
+              <input id="openHours" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:var(--espresso);">
+              <input id="requirePhoneToUnlock" type="checkbox" style="width:auto;" />
+              Khóa nhẹ kết quả soi da — Yêu cầu khách nhập Tên + SĐT Zalo trước khi xem 6 chỉ số &amp; Phác đồ (khuyên bật để thu Data)
+            </label>
+          </div>
+          <div class="field">
+            <label>Link tự động đổ Data ngầm (Google Sheet / n8n / Bot báo Zalo — bỏ trống nếu chỉ dùng nút đẩy thẳng sang Zalo Chủ Spa)</label>
+            <input id="leadWebhookUrl" placeholder="Tùy chọn: https://script.google.com/macros/s/..." />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="serif">2. Chỉnh Nhanh 2 Gói Combo Chủ Lực</h2>
+          <div class="row-2">
+            <div class="field">
+              <label>Tên Combo 1</label>
+              <input id="c1Name" />
+            </div>
+            <div class="field">
+              <label>Giá bán Combo 1 / Giá gốc</label>
+              <div class="row-2" style="gap:6px;">
+                <input id="c1Price" placeholder="4.200.000đ" />
+                <input id="c1Old" placeholder="7.900.000đ" />
+              </div>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Tên Combo 2</label>
+              <input id="c2Name" />
+            </div>
+            <div class="field">
+              <label>Giá bán Combo 2 / Giá gốc</label>
+              <div class="row-2" style="gap:6px;">
+                <input id="c2Price" placeholder="7.900.000đ" />
+                <input id="c2Old" placeholder="24.600.000đ" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="serif">3. Hình Ảnh Không Gian Spa (URL ảnh)</h2>
+          <div class="field">
+            <label>Ảnh nền Hero chính</label>
+            <input id="imgHero" />
+          </div>
+          <div class="field">
+            <label>Ảnh banner không gian (trên bảng giá)</label>
+            <input id="imgSpace" />
+          </div>
+          <div class="field">
+            <label>Ảnh mỹ phẩm / liệu trình (mục Cam kết)</label>
+            <input id="imgCosmetics" />
+          </div>
+          <div class="field" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+            <label>Gemini API Key thử nghiệm cục bộ (Khi deploy Netlify nên cài biến môi trường GEMINI_API_KEY để bảo mật 100%)</label>
+            <input id="geminiApiKey" type="password" placeholder="Bỏ trống nếu đã cài GEMINI_API_KEY trên Netlify" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="serif">4. 🧠 Huấn Luyện Kiến Thức Cho Con AI Của Spa</h2>
+          <div class="row-2">
+            <div class="field">
+              <label>Tên Chuyên viên AI hiển thị</label>
+              <input id="aiName" placeholder="VD: Minh Anh hoặc Thảo Vy" />
+            </div>
+            <div class="field">
+              <label>Quy tắc giọng văn &amp; độ dài câu trả lời</label>
+              <input id="aiToneRule" placeholder="Ngắn gọn 1-2 câu, xưng em gọi chị..." />
+            </div>
+          </div>
+          <div class="field">
+            <label>Kho Kiến Thức Riêng (Phác đồ, ưu đãi tháng, chính sách, sản phẩm...)</label>
+            <textarea id="aiExtraKnowledge" rows="4" placeholder="Nhập thêm kiến thức riêng của Spa để AI tự học..."></textarea>
+          </div>
+          <div class="field">
+            <label>Các cặp Từ khóa → Câu trả lời huấn luyện riêng (chạy mượt cả khi không cần API Key)</label>
+            <div id="faqList" style="display:grid; gap:10px; margin-bottom:10px;"></div>
+            <button type="button" class="btn btn-outline" onclick="addFaqRow()" style="font-size:12px; padding:7px 14px;">+ Thêm cặp Hỏi – Đáp huấn luyện</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Pitch Helper & Incoming Booking Leads -->
+      <div>
+        <div class="panel" style="background: var(--beige);">
+          <h2 class="serif">⚡ Hướng Dẫn Chào Hàng Trong 30 Giây</h2>
+          <ol style="padding-left: 18px; font-size: 13.5px; color: var(--taupe); display: grid; gap: 9px;">
+            <li>Khi ngồi gặp Chủ Spa (hoặc gọi Zoom), gõ ngay <strong>Tên Spa, Địa chỉ &amp; SĐT Zalo của họ</strong> ở khung bên trái.</li>
+            <li>Bấm nút <strong>"💾 Lưu Thay Đổi"</strong> rồi bấm <strong>"👁 Mở Xem Web Spa Ngay"</strong>.</li>
+            <li>Đưa điện thoại/màn hình cho Chủ Spa thấy <strong>Website 5 sao mang đúng tên Spa của họ + Trợ lý AI trực 24/7 + nút Đặt lịch Zalo</strong> chạy mượt ngay lập tức!</li>
+            <li>Khi họ chốt ký gói, bấm <strong>"⬇ Xuất File spa-config.js"</strong> thay vào thư mục web rồi đẩy lên Netlify/Cloudflare là bàn giao xong trong 5 phút!</li>
+          </ol>
+          <div style="margin-top: 16px;">
+            <button class="btn btn-outline" onclick="resetDefault()" style="font-size:12px;">↺ Khôi phục mặc định AMORE</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="serif">📱 Mã QR &amp; Bài Đăng Kéo Khách Facebook Cá Nhân</h2>
+          <p style="font-size:12.8px; color:var(--taupe); margin-bottom:12px;">
+            Dành cho Chủ Spa hay đăng trên <strong>Facebook cá nhân / Zalo</strong>: tải ảnh QR dán Ảnh Bìa Facebook &amp; in để bàn lễ tân, hoặc copy bài đăng chuẩn né bóp tương tác!
+          </p>
+          <div class="field">
+            <label>Link Web Soi Da AI của Spa</label>
+            <input id="qrWebUrl" placeholder="https://..." oninput="refreshQrPreview()" />
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px; background:var(--ivory); padding:12px; border-radius:12px; border:1px solid var(--border);">
+            <img id="qrPreviewImg" alt="Mã QR Soi Da AI" style="width:110px; height:110px; border-radius:8px; border:1px solid var(--border); background:#fff; padding:4px;" />
+            <div style="flex:1; min-width:170px; display:grid; gap:8px;">
+              <button type="button" class="btn btn-gold" onclick="downloadQrPoster()" style="font-size:12.5px; padding:9px 14px; justify-content:center;">📥 Tải Ảnh QR Dán Bìa FB / Để Quầy</button>
+              <button type="button" class="btn btn-dark" onclick="copyFacebookPersonalPost()" style="font-size:12.5px; padding:9px 14px; justify-content:center;">📋 Copy Bài Đăng Facebook Cá Nhân</button>
+            </div>
+          </div>
+          <canvas id="qrPosterCanvas" style="display:none;"></canvas>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+            <h2 class="serif" style="border:none; margin:0; padding:0;">📋 Sổ Khách Đặt Lịch Từ Web</h2>
+            <button class="btn btn-outline" onclick="clearLeads()" style="padding:5px 10px; font-size:11.5px;">Xóa mẫu</button>
+          </div>
+          <div id="leadsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./spa-config.js"></script>
+  <script>
+    let cur = JSON.parse(JSON.stringify(window.SPA_CONFIG));
+
+    const PRESETS = {
+      amore: JSON.parse(JSON.stringify(window.DEFAULT_SPA_CONFIG)),
+      nexbeauty: Object.assign(JSON.parse(JSON.stringify(window.DEFAULT_SPA_CONFIG)), {
+        presetId: "nexbeauty",
+        brandMain: "NEXBEAUTY",
+        brandSub: "TRẠM CHĂM SÓC DA CHUẨN Y KHOA",
+        promoText: "🎉 ĐẠI TIỆC ĐÓN LỘC NEX PHARMA: Soi da AI miễn phí & Nhận mã bốc thăm trúng thưởng cho hóa đơn từ 2 triệu",
+        locationShort: "Trạm NexBeauty Số 11 — Hà Đông, Hà Nội",
+        hotlineDisplay: "0878 100 555",
+        zaloUrl: "https://zalo.me/0878100555",
+        hero: {
+          headline: "Tái sinh làn da căng bóng chuẩn Y khoa",
+          subcopy: "Trạm chăm sóc da thuộc hệ sinh thái NEX PHARMA. Ứng dụng độc quyền phác đồ Peel The Glow Revolution, đặc trị nám Melastop 3+3 và dược mỹ phẩm nhập khẩu chuẩn GMP.",
+          stats: [
+            { value: "7 ngày", label: "giảm mụn chuẩn Y khoa" },
+            { value: "40 ngày", label: "phác đồ nám Melastop" },
+            { value: "100%", label: "hàng chính hãng GMP" }
+          ]
+        }
+      }),
+      localspa: Object.assign(JSON.parse(JSON.stringify(window.DEFAULT_SPA_CONFIG)), {
+        presetId: "localspa",
+        brandMain: "TÂM HƯƠNG",
+        brandSub: "BEAUTY & SPA",
+        promoText: "Ưu đãi khách mới đặt lịch qua Zalo: Giảm ngay 30% buổi trải nghiệm đầu tiên + Soi da miễn phí",
+        locationShort: "Số 28 Đường Trung Tâm, TP. Bắc Ninh",
+        hotlineDisplay: "0912 345 678",
+        zaloUrl: "https://zalo.me/0912345678",
+        hero: {
+          headline: "Làn da khỏe đẹp, chăm sóc tận tâm mỗi ngày",
+          subcopy: "Tâm Hương Beauty & Spa mang đến không gian chăm sóc da sạch sẽ, nhẹ nhàng với bảng giá công khai và lộ trình rõ ràng cho từng tình trạng da.",
+          stats: [
+            { value: "5+ năm", label: "kinh nghiệm làm nghề" },
+            { value: "Minh bạch", label: "bảng giá không phát sinh" },
+            { value: "24/7", label: "trợ lý AI giữ lịch Zalo" }
+          ]
+        }
+      })
+    };
+
+    function fillForm(cfg) {
+      document.getElementById("brandMain").value = cfg.brandMain || "";
+      document.getElementById("brandSub").value = cfg.brandSub || "";
+      document.getElementById("promoText").value = cfg.promoText || "";
+      document.getElementById("heroHeadline").value = cfg.hero?.headline || "";
+      document.getElementById("heroSubcopy").value = cfg.hero?.subcopy || "";
+      document.getElementById("hotlineDisplay").value = cfg.hotlineDisplay || "";
+      document.getElementById("zaloUrl").value = cfg.zaloUrl || "";
+      document.getElementById("locationShort").value = cfg.locationShort || "";
+      document.getElementById("openHours").value = cfg.openHours || "";
+      document.getElementById("requirePhoneToUnlock").checked = cfg.requirePhoneToUnlock !== false;
+      document.getElementById("leadWebhookUrl").value = cfg.leadWebhookUrl || "";
+      document.getElementById("c1Name").value = cfg.combos?.[0]?.name || "";
+      document.getElementById("c1Price").value = cfg.combos?.[0]?.price || "";
+      document.getElementById("c1Old").value = cfg.combos?.[0]?.oldPrice || "";
+      document.getElementById("c2Name").value = cfg.combos?.[1]?.name || "";
+      document.getElementById("c2Price").value = cfg.combos?.[1]?.price || "";
+      document.getElementById("c2Old").value = cfg.combos?.[1]?.oldPrice || "";
+      document.getElementById("imgHero").value = cfg.images?.heroBg || "";
+      document.getElementById("imgSpace").value = cfg.images?.spaceBanner || "";
+      document.getElementById("imgCosmetics").value = cfg.images?.cosmeticsPhoto || "";
+      document.getElementById("geminiApiKey").value = cfg.geminiApiKey || "";
+      const tr = cfg.aiTraining || window.DEFAULT_SPA_CONFIG.aiTraining;
+      document.getElementById("aiName").value = tr.consultantName || "Minh Anh";
+      document.getElementById("aiToneRule").value = tr.toneRule || "";
+      document.getElementById("aiExtraKnowledge").value = tr.extraKnowledge || "";
+      renderFaqEditor(tr.customFaqs || []);
+    }
+
+    function renderFaqEditor(faqs) {
+      const box = document.getElementById("faqList");
+      box.innerHTML = faqs.map((f, idx) => `
+        <div class="faq-row" style="padding:10px; border-radius:10px; background:var(--ivory); border:1px solid var(--border); display:grid; gap:6px;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input class="faq-kw" value="${(f.keywords || '').replace(/"/g, '&quot;')}" placeholder="Từ khóa (VD: bảo hành, đỗ xe, khuyến mãi...)" style="flex:1;" />
+            <button type="button" class="btn btn-outline" onclick="removeFaqRow(${idx})" style="padding:6px 10px; font-size:11px;">Xóa</button>
+          </div>
+          <textarea class="faq-ans" rows="2" placeholder="Câu trả lời ngắn 1–2 câu chuẩn của Spa...">${f.answer || ''}</textarea>
+        </div>`).join("");
+    }
+
+    function collectFaqsFromDom() {
+      const rows = Array.from(document.querySelectorAll("#faqList .faq-row"));
+      return rows.map(r => ({
+        keywords: r.querySelector(".faq-kw").value.trim(),
+        answer: r.querySelector(".faq-ans").value.trim()
+      })).filter(x => x.keywords && x.answer);
+    }
+
+    function addFaqRow() {
+      const list = collectFaqsFromDom();
+      list.push({ keywords: "", answer: "" });
+      renderFaqEditor(list);
+    }
+
+    function removeFaqRow(idx) {
+      const list = collectFaqsFromDom();
+      list.splice(idx, 1);
+      renderFaqEditor(list);
+    }
+
+    function collectForm() {
+      cur.brandMain = document.getElementById("brandMain").value.trim() || "AMORE";
+      cur.brandSub = document.getElementById("brandSub").value.trim();
+      cur.promoText = document.getElementById("promoText").value.trim();
+      cur.promoEnabled = Boolean(cur.promoText);
+      cur.hero.headline = document.getElementById("heroHeadline").value.trim();
+      cur.hero.subcopy = document.getElementById("heroSubcopy").value.trim();
+      cur.hotlineDisplay = document.getElementById("hotlineDisplay").value.trim();
+      cur.zaloUrl = document.getElementById("zaloUrl").value.trim();
+      cur.locationShort = document.getElementById("locationShort").value.trim();
+      cur.openHours = document.getElementById("openHours").value.trim();
+      cur.requirePhoneToUnlock = document.getElementById("requirePhoneToUnlock").checked;
+      cur.leadWebhookUrl = document.getElementById("leadWebhookUrl").value.trim();
+      cur.mapsUrl = "https://maps.google.com/?q=" + encodeURIComponent(cur.locationShort);
+      if (cur.combos?.[0]) {
+        cur.combos[0].name = document.getElementById("c1Name").value.trim();
+        cur.combos[0].price = document.getElementById("c1Price").value.trim();
+        cur.combos[0].oldPrice = document.getElementById("c1Old").value.trim();
+      }
+      if (cur.combos?.[1]) {
+        cur.combos[1].name = document.getElementById("c2Name").value.trim();
+        cur.combos[1].price = document.getElementById("c2Price").value.trim();
+        cur.combos[1].oldPrice = document.getElementById("c2Old").value.trim();
+      }
+      cur.images = {
+        heroBg: document.getElementById("imgHero").value.trim(),
+        spaceBanner: document.getElementById("imgSpace").value.trim(),
+        cosmeticsPhoto: document.getElementById("imgCosmetics").value.trim()
+      };
+      cur.geminiApiKey = document.getElementById("geminiApiKey").value.trim();
+      cur.aiTraining = {
+        consultantName: document.getElementById("aiName").value.trim() || "Minh Anh",
+        toneRule: document.getElementById("aiToneRule").value.trim(),
+        extraKnowledge: document.getElementById("aiExtraKnowledge").value.trim(),
+        customFaqs: collectFaqsFromDom()
+      };
+      return cur;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2600);
+    }
+
+    function saveAndToast() {
+      const updated = collectForm();
+      localStorage.setItem("NEX_SPA_LIVE_CONFIG", JSON.stringify(updated));
+      showToast(`✓ Đã lưu cấu hình cho "${updated.brandMain}" — Bấm "Mở Xem Web Spa Ngay" để xem!`);
+    }
+
+    function applyPreset(key) {
+      cur = JSON.parse(JSON.stringify(PRESETS[key]));
+      fillForm(cur);
+      localStorage.setItem("NEX_SPA_LIVE_CONFIG", JSON.stringify(cur));
+      showToast(`⚡ Đã chuyển sang mẫu "${cur.brandMain}"!`);
+    }
+
+    function resetDefault() {
+      localStorage.removeItem("NEX_SPA_LIVE_CONFIG");
+      cur = JSON.parse(JSON.stringify(window.DEFAULT_SPA_CONFIG));
+      fillForm(cur);
+      showToast("↺ Đã khôi phục về mẫu chuẩn AMORE SPA & CLINIC.");
+    }
+
+    function exportConfigFile() {
+      const updated = collectForm();
+      const content =
+`// File cấu hình xuất từ NEX TECH ADMIN cho ${updated.brandMain}\nwindow.SPA_CONFIG = ${JSON.stringify(updated, null, 2)};\n`;
+      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "spa-config.js";
+      a.click();
+      showToast("⬇ Đã tải xuống file spa-config.js để bàn giao cho khách!");
+    }
+
+    function renderLeads() {
+      const box = document.getElementById("leadsList");
+      const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
+      if (!leads.length) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--taupe);">Chưa có lượt đặt lịch mẫu nào. Hãy mở Web Spa, điền thử form "Soạn tin nhắn đặt lịch" để thấy khách tự nhảy vào đây!</p>`;
+        return;
+      }
+      box.innerHTML = leads.map(l => `
+        <div class="lead-item">
+          <strong>${l.name} — ${l.phone}</strong> (${l.spa})
+          <small>📌 ${l.srv} • Ngày: ${l.dt}</small>
+          <small>📝 ${l.note} • 🕒 ${l.time}</small>
+        </div>`).join("");
+    }
+
+    function clearLeads() {
+      localStorage.removeItem("NEX_SPA_LEADS");
+      renderLeads();
+      showToast("Đã xóa danh sách đặt lịch mẫu.");
+    }
+
+    function getDefaultWebUrl() {
+      const base = location.origin + location.pathname.replace(/admin\.html.*$/i, "");
+      return base.startsWith("http") ? base : "https://nam1801-cmd.github.io/nex-spa-ai-demo/";
+    }
+
+    function refreshQrPreview() {
+      const url = (document.getElementById("qrWebUrl").value || getDefaultWebUrl()).trim();
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+      document.getElementById("qrPreviewImg").src = qrSrc;
+    }
+
+    function downloadQrPoster() {
+      const updated = collectForm();
+      const url = (document.getElementById("qrWebUrl").value || getDefaultWebUrl()).trim();
+      const qrImg = new Image();
+      qrImg.crossOrigin = "anonymous";
+      qrImg.onload = () => {
+        const cv = document.getElementById("qrPosterCanvas");
+        cv.width = 800; cv.height = 1040;
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#FAF6EE";
+        ctx.fillRect(0, 0, 800, 1040);
+        ctx.strokeStyle = "#9B7A3E";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(28, 28, 744, 984);
+        ctx.strokeStyle = "rgba(155,122,62,0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(42, 42, 716, 956);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#9B7A3E";
+        ctx.font = "700 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("✦ AI SKIN LAB 2026 • MIỄN PHÍ 100%", 400, 108);
+
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "700 50px Georgia, serif";
+        ctx.fillText(updated.brandMain || "SPA & CLINIC", 400, 174);
+        ctx.fillStyle = "#7D6B5D";
+        ctx.font = "600 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(updated.brandSub || "CHĂM SÓC DA CHUẨN Y KHOA", 400, 212);
+
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "700 28px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("QUÉT MÃ QR — SOI DA AI 3 GIÂY", 400, 276);
+        ctx.fillStyle = "#7D6B5D";
+        ctx.font = "400 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Biết ngay 6 chỉ số da, Tuổi da sinh học & Bản đồ UV", 400, 310);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(190, 350, 420, 420);
+        ctx.strokeStyle = "#9B7A3E";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(190, 350, 420, 420);
+        ctx.drawImage(qrImg, 206, 366, 388, 388);
+
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "600 22px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(`Hotline / Zalo: ${updated.hotlineDisplay || ""}`, 400, 845);
+        ctx.fillStyle = "#7D6B5D";
+        ctx.font = "400 18px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText((updated.locationShort || "").slice(0, 62), 400, 886);
+        ctx.fillStyle = "#9B7A3E";
+        ctx.font = "600 17px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Mở Camera điện thoại hoặc Zalo để quét trực tiếp", 400, 948);
+
+        const a = document.createElement("a");
+        a.download = `qr-soi-da-ai-${(updated.brandMain || "spa").toLowerCase().replace(/\s+/g, "-")}.png`;
+        a.href = cv.toDataURL("image/png");
+        a.click();
+        showToast("📥 Đã tải ảnh QR chuẩn 5 sao — dán Bìa Facebook hoặc in để bàn Spa luôn nhé!");
+      };
+      qrImg.onerror = () => showToast("Không tải được ảnh QR lúc này, chị kiểm tra kết nối mạng nhé.");
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+    }
+
+    function copyFacebookPersonalPost() {
+      const updated = collectForm();
+      const url = (document.getElementById("qrWebUrl").value || getDefaultWebUrl()).trim();
+      const text =
+`[BÀI ĐĂNG FACEBOOK CÁ NHÂN — KHÔNG DÁN LINK VÀO BÀI ĐỂ NÉ BÓP TƯƠNG TÁC]
+
+Chị em nào hay thức khuya, da sạm nám hoặc tò mò muốn biết TUỔI DA THẬT của mình đang bao nhiêu không? 🌿✨
+
+${updated.brandMain} vừa cập nhật công nghệ AI Skin Lab 2026 — chị em chỉ cần chụp nhanh 1 tấm Selfie trên điện thoại trong 3 giây là biết ngay:
+✅ Tổng điểm làn da & Tuổi da sinh học
+✅ Bản đồ soi vùng Sắc tố UV & Ửng đỏ nhạy cảm
+✅ Gợi ý chu trình chăm da Sáng – Tối & phác đồ phù hợp nhất!
+
+🎁 Miễn phí 100% cho tất cả chị em!
+👉 Em để link tự soi ở BÌNH LUẬN ĐẦU TIÊN bên dưới (hoặc comment chữ "SOI DA" em gửi riêng nha!)
+
+---
+[BÌNH LUẬN ĐẦU TIÊN — COPY DÁN NGAY SAU KHI ĐĂNG BÀI]:
+Link tự soi da AI miễn phí nhà ${updated.brandMain} đây nhé chị em ơi 👇
+${url}`;
+      navigator.clipboard?.writeText(text);
+      showToast("📋 Đã copy mẫu bài đăng Facebook cá nhân + Bình luận đầu tiên!");
+    }
+
+    fillForm(cur);
+    renderLeads();
+    document.getElementById("qrWebUrl").value = getDefaultWebUrl();
+    refreshQrPreview();
+  </script>
+</body>
+</html>
