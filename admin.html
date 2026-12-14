@@ -311,10 +311,10 @@
         hotlineDisplay: "0878 100 555",
         zaloUrl: "https://zalo.me/0878100555",
         hero: {
-          headline: "Tái sinh làn da căng bóng chuẩn Y khoa",
+          headline: "Làn da căng bóng, khỏe từ bên trong",
           subcopy: "Trạm chăm sóc da thuộc hệ sinh thái NEX PHARMA. Ứng dụng độc quyền phác đồ Peel The Glow Revolution, đặc trị nám Melastop 3+3 và dược mỹ phẩm nhập khẩu chuẩn GMP.",
           stats: [
-            { value: "7 ngày", label: "giảm mụn chuẩn Y khoa" },
+            { value: "7 ngày", label: "liệu trình chăm sóc da mụn" },
             { value: "40 ngày", label: "phác đồ nám Melastop" },
             { value: "100%", label: "hàng chính hãng GMP" }
           ]
@@ -483,7 +483,7 @@
       const box = document.getElementById("leadsList");
       const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
       if (!leads.length) {
-        box.innerHTML = `<p style="font-size:13px; color:var(--taupe);">Chưa có lượt đặt lịch mẫu nào. Hãy mở Web Spa, điền thử form "Soạn tin nhắn đặt lịch" để thấy khách tự nhảy vào đây!</p>`;
+        box.innerHTML = `<p style="font-size:13px; color:var(--taupe);">Để bảo vệ dữ liệu khách, web không còn lưu số điện thoại trên trình duyệt. Khách mới đổ thẳng về <strong>Google Sheet</strong> của spa và báo <strong>Telegram</strong> (nếu đã cài).</p>`;
         return;
       }
       box.innerHTML = leads.map(l => `
@@ -502,7 +502,7 @@
 
     function getDefaultWebUrl() {
       const base = location.origin + location.pathname.replace(/admin\.html.*$/i, "");
-      return base.startsWith("http") ? base : "https://nam1801-cmd.github.io/nex-spa-ai-demo/";
+      return base.startsWith("http") ? base : "https://ailab-vn.github.io/amore/";
     }
 
     function refreshQrPreview() {
@@ -546,7 +546,7 @@
         ctx.fillText("QUÉT MÃ QR — SOI DA AI 3 GIÂY", 400, 276);
         ctx.fillStyle = "#7D6B5D";
         ctx.font = "400 20px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("Biết ngay 6 chỉ số da, Tuổi da sinh học & Bản đồ UV", 400, 310);
+        ctx.fillText("Biết ngay 6 chỉ số da, Tuổi da ước tính & Bản đồ vùng da", 400, 310);
 
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(190, 350, 420, 420);
@@ -584,7 +584,7 @@
 Chị em nào hay thức khuya, da sạm nám hoặc tò mò muốn biết TUỔI DA THẬT của mình đang bao nhiêu không? 🌿✨
 
 ${updated.brandMain} vừa cập nhật công nghệ AI Skin Lab 2026 — chị em chỉ cần chụp nhanh 1 tấm Selfie trên điện thoại trong 3 giây là biết ngay:
-✅ Tổng điểm làn da & Tuổi da sinh học
+✅ Tổng điểm làn da & Tuổi da ước tính
 ✅ Bản đồ soi vùng Sắc tố UV & Ửng đỏ nhạy cảm
 ✅ Gợi ý chu trình chăm da Sáng – Tối & phác đồ phù hợp nhất!
 

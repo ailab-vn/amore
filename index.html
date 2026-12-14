@@ -669,7 +669,7 @@
     </div>
   </header>
 
-  <!-- PHỄU #1 NGAY ĐẦU TRANG: SOI DA AI LÂM SÀNG 2026 (6 CHỈ SỐ + 5 VÙNG + HEATMAP VISIA + TUỔI DA) -->
+  <!-- PHỄU #1 NGAY ĐẦU TRANG: SOI DA AI 2026 (6 CHỈ SỐ + 5 VÙNG + HEATMAP + TUỔI DA) -->
   <section id="soi-da-ai" style="padding: 40px 0 60px; background: radial-gradient(circle at 86% 12%, rgba(229, 215, 191, 0.55), transparent 46%), var(--ivory);">
     <div class="container">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:26px;">
@@ -678,7 +678,7 @@
             ✦ AI Skin Lab 2026 • Phân Tích 6 Chỉ Số &amp; Bản Đồ Nhiệt 5 Vùng Da
           </div>
           <h1 class="serif" style="font-size: clamp(31px, 4.1vw, 46px); line-height: 1.12; font-weight: 600; color: var(--espresso); margin-bottom: 10px;">
-            Chụp 1 tấm Selfie — Soi bản đồ sắc tố, tuổi da sinh học &amp; phác đồ riêng cho bạn
+            Chụp 1 tấm Selfie — Soi bản đồ sắc tố, tuổi da ước tính &amp; gợi ý chăm sóc riêng cho bạn
           </h1>
           <p style="font-size:14.5px; color:var(--taupe);">
             Không cần tải app. Phân tích trực tiếp trên thiết bị trong 3 giây: <strong>Biểu đồ Radar 6 chỉ số</strong>, <strong>bản đồ nhiệt Sắc tố UV / Ửng đỏ</strong>, <strong>tông da Fitzpatrick</strong> và xuất <strong>Phiếu Soi Da 5 sao</strong> tải về Zalo.
@@ -710,11 +710,12 @@
             </div>
           </div>
           <canvas id="scanCanvas" style="display:none;"></canvas>
+          <div id="scanFaceMsg" style="display:none; margin-top:12px; padding:12px 14px; border-radius:12px; background:#fff4ec; border:1px solid #f0c9a8; color:#7a3e12; font-size:14px; line-height:1.5;"></div>
           <canvas id="reportCardCanvas" style="display:none;"></canvas>
           <input id="selfieCamInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleSelfieUpload(event)" />
           <input id="selfieFileInput" type="file" accept="image/*" style="display:none;" onchange="handleSelfieUpload(event)" />
 
-          <!-- Thanh chuyển chế độ bản đồ lâm sàng VISIA sau khi soi -->
+          <!-- Thanh chuyển chế độ bản đồ vùng da sau khi soi -->
           <div class="scan-mode-bar" id="scanModeBar">
             <button type="button" class="mode-pill active" data-mode="orig" onclick="setVisionMode('orig', this)">Ảnh gốc</button>
             <button type="button" class="mode-pill" data-mode="zones" onclick="setVisionMode('zones', this)">✦ 5 vùng da</button>
@@ -732,9 +733,9 @@
           <div id="scanIdleState">
             <h3 class="serif" style="font-size:27px; margin-bottom:10px;">Chuẩn soi da AI 2026 bạn nhận được sau 3 giây:</h3>
             <ul class="trust-bullets" style="margin-bottom:20px;">
-              <li><strong>Biểu đồ Radar 6 chỉ số lâm sàng:</strong> Sắc tố, Độ ẩm, Hàng rào da, Lỗ chân lông, Đàn hồi &amp; Kiểm soát dầu thừa.</li>
-              <li><strong>Bản đồ nhiệt VISIA 4 chế độ:</strong> Bấm chuyển trực tiếp trên ảnh Selfie để soi vùng <strong>Sắc tố UV</strong>, <strong>Ửng đỏ nhạy cảm</strong> &amp; <strong>5 vùng khuôn mặt</strong>.</li>
-              <li><strong>Tuổi da sinh học &amp; Tông da Fitzpatrick:</strong> Tính toán chuẩn góc màu ITA° và so sánh với tuổi thật.</li>
+              <li><strong>Biểu đồ Radar 6 chỉ số tham khảo:</strong> Sắc tố, Độ ẩm, Hàng rào da, Lỗ chân lông, Đàn hồi &amp; Kiểm soát dầu thừa.</li>
+              <li><strong>Bản đồ nhiệt 4 chế độ:</strong> Bấm chuyển trực tiếp trên ảnh Selfie để soi vùng <strong>Sắc tố UV</strong>, <strong>Ửng đỏ nhạy cảm</strong> &amp; <strong>5 vùng khuôn mặt</strong>.</li>
+              <li><strong>Tuổi da ước tính &amp; Tông da Fitzpatrick:</strong> Ước tính từ màu sắc ảnh (góc màu ITA°), chỉ để tham khảo.</li>
               <li><strong>Phác đồ Spa + Chu trình Sáng/Tối &amp; Tải Phiếu Kết Quả 5 sao:</strong> Xuất ảnh đẹp gửi Zalo hoặc lưu theo dõi tiến triển mỗi tháng.</li>
             </ul>
             <p style="font-size:13.2px; color:var(--taupe); background:var(--beige); padding:13px 15px; border-radius:12px;">
@@ -744,7 +745,7 @@
 
           <div id="scanLoadingState" style="display:none; text-align:center; padding:44px 10px;">
             <p class="serif" style="font-size:26px; color:var(--gold); margin-bottom:8px;">AI đang quét 5 vùng khuôn mặt...</p>
-            <p style="font-size:13.5px; color:var(--taupe);">Đang dựng bản đồ sắc tố UV, đo hàng rào da, độ dầu vùng chữ T &amp; tính tuổi da sinh học</p>
+            <p style="font-size:13.5px; color:var(--taupe);">Đang dựng bản đồ sắc tố UV, đo hàng rào da, độ dầu vùng chữ T &amp; ước tính tuổi da</p>
           </div>
 
           <div id="scanDoneState" style="display:none;">
@@ -772,6 +773,10 @@
                   <input id="gateName" type="text" required placeholder="Tên của chị (VD: Nguyễn Minh Anh)" />
                   <input id="gatePhone" type="tel" required placeholder="Số Zalo của chị (VD: 0912 345 678)" />
                 </div>
+                <label style="display:flex; gap:8px; align-items:flex-start; text-align:left; font-size:12.5px; line-height:1.45; color:var(--taupe); margin:4px 0 12px; cursor:pointer;">
+                  <input id="gateConsent" type="checkbox" required style="margin-top:3px; flex:none;" />
+                  <span>Tôi đồng ý để spa lưu tên, số Zalo và kết quả soi da để liên hệ tư vấn. Ảnh chụp chỉ xử lý trên máy tôi, không gửi đi. Tôi có thể yêu cầu xóa bất cứ lúc nào qua Zalo của spa.</span>
+                </label>
                 <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">🔓 Mở Khóa Kết Quả &amp; Phác Đồ Miễn Phí</button>
                 <div style="font-size:11.5px; color:var(--taupe); margin-top:8px;">✓ Bảo mật 100% — Không spam, chỉ gửi thêm phác đồ nếu chị cần tư vấn.</div>
               </form>
@@ -1012,6 +1017,35 @@
     </form>
   </div>
 
+  <!-- Nhận diện khuôn mặt thật (MediaPipe FaceLandmarker) — chạy ngay trên máy khách, ảnh không gửi đi đâu -->
+  <script type="module">
+    import { FilesetResolver, FaceLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+    let landmarkerPromise = null;
+    function getLandmarker() {
+      if (!landmarkerPromise) {
+        landmarkerPromise = (async () => {
+          const files = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+          return FaceLandmarker.createFromOptions(files, {
+            baseOptions: {
+              modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+              delegate: "CPU"
+            },
+            runningMode: "IMAGE",
+            numFaces: 2,
+            minFaceDetectionConfidence: 0.5,
+            minFacePresenceConfidence: 0.5
+          });
+        })().catch(err => { landmarkerPromise = null; throw err; });
+      }
+      return landmarkerPromise;
+    }
+    window.__detectFaces = async (imgEl) => {
+      const lm = await getLandmarker();
+      return lm.detect(imgEl).faceLandmarks || [];
+    };
+    // Tải sẵn mô hình khi khách vừa mở trang để lúc chụp không phải chờ lâu
+    setTimeout(() => getLandmarker().catch(() => {}), 1500);
+  </script>
   <script src="./spa-config.js"></script>
   <script>
     const c = window.SPA_CONFIG;
@@ -1166,19 +1200,16 @@
     }
 
     function saveChatLead(phone, note) {
-      try {
-        const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
-        leads.unshift({
-          time: new Date().toLocaleString("vi-VN"),
-          spa: c.brandMain,
-          name: "Khách từ Chat AI",
-          phone,
-          srv: convState.topic ? `Tư vấn ${convState.topic} (Chat AI)` : "Soi da & Tư vấn (Chat AI)",
-          dt: "Liên hệ sớm",
-          note
-        });
-        localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
-      } catch (e) {}
+      // Không lưu số khách trên trình duyệt; gửi thẳng về Google Sheet / Telegram của spa
+      sendLeadToOwner({
+        time: new Date().toLocaleString("vi-VN"),
+        spa: c.brandMain,
+        name: "Khách từ Chat AI",
+        phone,
+        srv: convState.topic ? `Tư vấn ${convState.topic} (Chat AI)` : "Soi da & Tư vấn (Chat AI)",
+        dt: "Liên hệ sớm",
+        note
+      }, "CHAT AI");
     }
 
     function handleSkinPhoto(e) {
@@ -1704,7 +1735,95 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       document.getElementById("skinRoutineBox").style.display = tab === "home" ? "block" : "none";
     }
 
-    function runSkinAnalysis(dataUrl) {
+    function loadImageEl(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+    }
+
+    async function waitForFaceDetector(ms = 15000) {
+      const t0 = Date.now();
+      while (!window.__detectFaces) {
+        if (Date.now() - t0 > ms) throw new Error("detector-timeout");
+        await new Promise(r => setTimeout(r, 200));
+      }
+      return window.__detectFaces;
+    }
+
+    function showScanFaceError(dataUrl, msg) {
+      const img = document.getElementById("scanPreview");
+      img.onload = null;
+      img.src = dataUrl;
+      img.style.display = "block";
+      document.getElementById("overlayCanvas").style.display = "none";
+      document.getElementById("scanPlaceholder").style.display = "none";
+      document.getElementById("scanLaser").style.display = "none";
+      document.getElementById("scanLoadingState").style.display = "none";
+      document.getElementById("scanDoneState").style.display = "none";
+      document.getElementById("scanModeBar").style.display = "none";
+      document.getElementById("lightBadge").style.display = "none";
+      document.getElementById("scanIdleState").style.display = "block";
+      const box = document.getElementById("scanFaceMsg");
+      box.innerHTML = msg;
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Kiểm tra có đúng 1 khuôn mặt nhìn thẳng, đủ to — rồi cắt vuông quanh khuôn mặt trước khi phân tích
+    async function runSkinAnalysis(dataUrl) {
+      document.getElementById("scanFaceMsg").style.display = "none";
+      document.getElementById("scanIdleState").style.display = "none";
+      document.getElementById("scanDoneState").style.display = "none";
+      document.getElementById("scanLoadingState").style.display = "block";
+      document.getElementById("scanLaser").style.display = "block";
+      let faces, src;
+      try {
+        src = await loadImageEl(dataUrl);
+        const detect = await waitForFaceDetector();
+        faces = await detect(src);
+      } catch (err) {
+        showScanFaceError(dataUrl, "⚠️ Chưa tải được bộ nhận diện khuôn mặt. Chị kiểm tra kết nối mạng rồi bấm chụp lại giúp em nhé.");
+        return;
+      }
+      if (!faces.length) {
+        showScanFaceError(dataUrl, "🙈 Em chưa thấy khuôn mặt nào trong ảnh. Chị chụp lại <strong>chính diện, đủ sáng, không che mặt</strong> nhé.");
+        return;
+      }
+      if (faces.length > 1) {
+        showScanFaceError(dataUrl, "👥 Ảnh có nhiều hơn 1 người. Chị chụp lại <strong>chỉ một khuôn mặt</strong> để kết quả chính xác nhé.");
+        return;
+      }
+      const pts = faces[0];
+      const W = src.naturalWidth, H = src.naturalHeight;
+      let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+      pts.forEach(p => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
+      const fw = (x1 - x0) * W, fh = (y1 - y0) * H;
+      if (fw < Math.min(W, H) * 0.22) {
+        showScanFaceError(dataUrl, "🔍 Khuôn mặt hơi nhỏ. Chị đưa máy <strong>lại gần hơn</strong> để mặt chiếm gần hết khung hình nhé.");
+        return;
+      }
+      const nose = pts[1], eyeA = pts[33], eyeB = pts[263];
+      const yaw = (nose.x - eyeA.x) / ((eyeB.x - eyeA.x) || 1e-6);
+      if (yaw < 0.3 || yaw > 0.7) {
+        showScanFaceError(dataUrl, "↔️ Chị đang nghiêng mặt. Chị <strong>nhìn thẳng vào camera</strong> rồi chụp lại nhé.");
+        return;
+      }
+      // Cắt vuông quanh khuôn mặt (+ chừa lề) để các vùng trán / má / cằm khớp đúng vị trí
+      let side = Math.max(fw, fh) * 1.3;
+      side = Math.min(side, W, H);
+      const cx = (x0 + x1) / 2 * W, cy = (y0 + y1) / 2 * H;
+      const sx = Math.max(0, Math.min(W - side, cx - side / 2));
+      const sy = Math.max(0, Math.min(H - side, cy - side / 2));
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 600;
+      cv.getContext("2d").drawImage(src, sx, sy, side, side, 0, 0, 600, 600);
+      runSkinAnalysisCore(cv.toDataURL("image/jpeg", 0.9));
+    }
+
+    function runSkinAnalysisCore(dataUrl) {
       const img = document.getElementById("scanPreview");
       img.onload = async () => {
         img.style.display = "block";
@@ -1718,7 +1837,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
 
         const m = analyzePixels(img);
         const lowestKey = [
-          { key: "evenness", val: m.evenness, label: "Sắc tố & độ đều màu", rec: "Phác đồ Melastop 3+3 chuẩn Y khoa / Laser Toning đều màu", active: "Mandelic 29 + Tranexamic / Niacinamide" },
+          { key: "evenness", val: m.evenness, label: "Sắc tố & độ đều màu", rec: "Liệu trình Melastop 3+3 / chăm sóc đều màu", active: "Mandelic 29 + Tranexamic / Niacinamide" },
           { key: "hydration", val: m.hydration, label: "Độ ẩm & căng bóng", rec: "Peel căng bóng The Glow Revolution + Điện di HA khóa ẩm", active: "PDRN + Hyaluronic Acid đa tầng + Peptide" },
           { key: "barrier", val: m.barrier, label: "Hàng rào da & độ dịu nhẹ", rec: "Detox 4F dịu nhẹ + Điện di phục hồi hàng rào da (Skin Barrier First)", active: "Ceramide + Panthenol B5 + Rau má phục hồi" },
           { key: "pores", val: m.pores, label: "Lỗ chân lông & kết cấu", rec: "Detox 4F làm sạch sâu + Peel căng bóng se khít bề mặt", active: "Mandelic dịu nhẹ + BHA nồng độ thấp vùng chữ T" },
@@ -1740,11 +1859,10 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
           localStorage.setItem("NEX_SKIN_HISTORY", JSON.stringify(hist.slice(0, 12)));
         } catch (err) {}
 
-        const base64 = dataUrl.split(",")[1];
+        // Chỉ gửi các con số, KHÔNG gửi ảnh khuôn mặt của khách ra ngoài
         const aiText = await callGeminiIfConfigured(
-          `Hãy nhận xét ngắn gọn trong 3 câu (ấm áp, chuyên môn Y khoa, không nói quá) về ảnh Selfie soi da này. Chỉ số 2026: Tổng ${m.total}/100, Tuổi da ${m.skinAge}, Fitzpatrick ${m.fitz.code}, Đều màu ${m.evenness}, Ẩm ${m.hydration}, Hàng rào da ${m.barrier}, Lỗ chân lông ${m.pores}, Đàn hồi ${m.firmness}, Kiểm soát dầu ${m.sebum}. Gợi ý 1 liệu trình phù hợp nhất tại ${c.brandMain}.`,
-          base64,
-          "image/jpeg"
+          `Hãy nhận xét ngắn gọn trong 3 câu (ấm áp, mang tính tham khảo chăm sóc da, không chẩn đoán bệnh, không hứa hẹn kết quả) dựa trên các chỉ số soi da sau. Chỉ số 2026: Tổng ${m.total}/100, Tuổi da ${m.skinAge}, Fitzpatrick ${m.fitz.code}, Đều màu ${m.evenness}, Ẩm ${m.hydration}, Hàng rào da ${m.barrier}, Lỗ chân lông ${m.pores}, Đàn hồi ${m.firmness}, Kiểm soát dầu ${m.sebum}. Gợi ý 1 liệu trình phù hợp nhất tại ${c.brandMain}.`,
+          null
         );
 
         setTimeout(() => {
@@ -1756,7 +1874,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
           lb.textContent = m.lighting.label;
           lb.style.display = "inline-block";
 
-          // Default show sleek 5-zone map immediately so user gets instant VISIA wow!
+          // Default show sleek 5-zone map immediately so user gets instant zone map!
           const zoneBtn = document.querySelector('#scanModeBar .mode-pill[data-mode="zones"]');
           setVisionMode("zones", zoneBtn);
 
@@ -1798,7 +1916,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
             </div>`).join("");
 
           document.getElementById("skinAdviceBox").innerHTML = aiText ||
-            `<strong>Nhận định AI Skin Lab:</strong> Tổng điểm <strong>${m.total}/100</strong> (${m.fitz.code} — ${m.fitz.desc}). Vùng cần tập trung nhất là <strong>${lowestKey.label.toLowerCase()}</strong>.<br/><br/><strong>Gợi ý phác đồ tại ${c.brandMain}:</strong> <em>${lowestKey.rec}</em> — nên chọn gói <strong>${c.combos?.[0]?.name || "Combo 10 buổi"}</strong> (đã kèm chăm sóc chuẩn Y khoa, không lột tẩy, tối ưu chi phí hơn hẳn mua lẻ).`;
+            `<strong>Nhận định AI Skin Lab:</strong> Tổng điểm <strong>${m.total}/100</strong> (${m.fitz.code} — ${m.fitz.desc}). Vùng cần tập trung nhất là <strong>${lowestKey.label.toLowerCase()}</strong>.<br/><br/><strong>Gợi ý phác đồ tại ${c.brandMain}:</strong> <em>${lowestKey.rec}</em> — nên chọn gói <strong>${c.combos?.[0]?.name || "Combo 10 buổi"}</strong> (chăm sóc dịu nhẹ, không lột tẩy, tối ưu chi phí hơn hẳn mua lẻ).`;
 
           document.getElementById("skinRoutineBox").innerHTML = `
             <div class="routine-grid">
@@ -1898,6 +2016,10 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
         alert("Chị nhập đúng tên và số Zalo (ít nhất 9 chữ số) để mở khóa kết quả nhé!");
         return;
       }
+      if (!document.getElementById("gateConsent").checked) {
+        alert("Chị tích ô đồng ý để spa được lưu thông tin và liên hệ tư vấn nhé!");
+        return;
+      }
       window.__scanLeadUnlocked = { name, phone };
       document.getElementById("scanDetailsBody").classList.remove("locked");
       document.getElementById("scanLeadGate").style.display = "none";
@@ -1918,13 +2040,8 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
         phone,
         srv: "Soi da AI Skin Lab 2026",
         dt: lastScanData?.date || "",
-        note: lastScanSummary
+        note: lastScanSummary + " | Khách đã tích đồng ý lưu thông tin"
       };
-      try {
-        const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
-        leads.unshift(payload);
-        localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
-      } catch (err) {}
 
       sendLeadToOwner(payload, `SOI DA AI ${lastScanData?.total || ""}/100`);
 
@@ -2010,7 +2127,7 @@ Nhờ chuyên gia bên Spa đọc kỹ kết quả & tư vấn phác đồ phù 
       ctx.textAlign = "left";
       ctx.fillStyle = "#2B2118";
       ctx.font = "700 34px Georgia, serif";
-      ctx.fillText(`Tuổi da sinh học: ${m.skinAge} tuổi`, 324, 336);
+      ctx.fillText(`Tuổi da ước tính: ${m.skinAge} tuổi`, 324, 336);
       ctx.fillStyle = "#9B7A3E";
       ctx.font = "600 24px 'Be Vietnam Pro', sans-serif";
       ctx.fillText(`Phân loại tông da: Fitzpatrick ${m.fitz.code} (${m.fitz.desc})`, 324, 382);
@@ -2154,11 +2271,6 @@ Nhờ chuyên gia bên Spa đọc kỹ kết quả & tư vấn phác đồ phù 
 
       // Lưu lead vào localStorage & gửi TỰ ĐỘNG về Gmail / Webhook của Chủ Spa
       const leadObj = { time: new Date().toLocaleString("vi-VN"), spa: c.brandMain, name, phone, srv, dt, note };
-      try {
-        const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
-        leads.unshift(leadObj);
-        localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
-      } catch (err) {}
       sendLeadToOwner(leadObj, "ĐẶT LỊCH SPA");
 
       const zaloLink = c.zaloUrl || "https://zalo.me/0358385745";

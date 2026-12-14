@@ -6,7 +6,7 @@ window.DEFAULT_SPA_CONFIG = {
   brandMain: "AMORE",
   brandSub: "SPA & CLINIC",
   promoEnabled: true,
-  promoText: "Ưu đãi tháng này: Soi da chuẩn Y khoa miễn phí & Giữ suất Combo tiết kiệm đến 68% khi đặt qua Zalo",
+  promoText: "Ưu đãi tháng này: Soi da AI miễn phí & Giữ suất Combo tiết kiệm đến 68% khi đặt qua Zalo",
   locationShort: "107A Bùi Thị Xuân, Hai Bà Trưng, Hà Nội",
   mapsUrl: "https://maps.google.com/?q=107A+Bui+Thi+Xuan+Hai+Ba+Trung+Ha+Noi",
   hotlineDisplay: "0358 385 745",
@@ -39,7 +39,7 @@ window.DEFAULT_SPA_CONFIG = {
     stats: [
       { value: "2 gói", label: "combo trẻ hóa" },
       { value: "9 vùng", label: "triệt lông SHR" },
-      { value: "GMP", label: "mỹ phẩm chuẩn Y khoa" }
+      { value: "GMP", label: "mỹ phẩm đạt chuẩn GMP" }
     ]
   },
 
@@ -128,7 +128,7 @@ window.DEFAULT_SPA_CONFIG = {
       rows: [
         { zone: "Peel căng bóng The Glow Revolution", listPrice: "2,2tr", spaPrice: "1,5tr", savePercent: 32 },
         { zone: "Detox 4F thải độc & làm sạch sâu", listPrice: "900k", spaPrice: "600k", savePercent: 33 },
-        { zone: "Trị mụn vi sinh chuẩn Y khoa (60p)", listPrice: "1,2tr", spaPrice: "790k", savePercent: 34 },
+        { zone: "Chăm sóc da mụn vi sinh (60p)", listPrice: "1,2tr", spaPrice: "790k", savePercent: 34 },
         { zone: "Điện di phục hồi da mỏng yếu", listPrice: "1tr", spaPrice: "700k", savePercent: 30 },
         { zone: "Cấy tinh chất Meso căng bóng", listPrice: "4,5tr", spaPrice: "3tr", savePercent: 33 },
         { zone: "Buổi lẻ đặc trị sắc tố Melastop", listPrice: "2,5tr", spaPrice: "1,8tr", savePercent: 28 }
